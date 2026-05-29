@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grain: rgba(120, 100, 140, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(179, 157, 219, 0.18), transparent 60%),
+    radial-gradient(1000px 500px at 0% 10%, rgba(165, 200, 164, 0.16), transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, rgba(232, 160, 160, 0.14), transparent 60%),
+    #FAF6F1;
+  color: #43403B;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm, generous selection */
+::selection {
+  background: rgba(179, 157, 219, 0.3);
+}
+
+/* Soft scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(179, 157, 219, 0.35);
+  border-radius: 999px;
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/40 border border-white/50;
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-ui tracking-wide;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full px-7 py-3.5 font-ui text-[15px]
+           text-white transition-all duration-300 hover:shadow-glow;
+    background: linear-gradient(135deg, #B39DDB 0%, #C7A9D9 50%, #E8A0A0 100%);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-ui text-[15px]
+           text-ink border border-ink/15 bg-white/50 transition-all duration-300 hover:bg-white/80;
+  }
+  .card {
+    @apply rounded-3xl glass shadow-soft;
+  }
+}
+
+/* Respect users who prefer reduced motion — calm by default */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
